@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <link rel="icon" href="vzplogo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VZP v1.1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #111111;
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .lang-btn {
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background-color: #111111;
+            color: #ffffff;
+        }
+        .liquid-btn {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .liquid-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25);
+        }
+        .hero-bg {
+            background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+        }
+
+        /* Animație Fade-in la scroll */
+        .section {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen" data-lang="ro">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 glass py-6 border-b border-black/10">
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+            <div class="text-4xl font-bold tracking-[-2px]">VZP</div>
+            
+            <div class="flex items-center gap-1 bg-white border border-black/10 rounded-full p-1">
+                <button onclick="switchLang('ro')" class="lang-btn active">Română</button>
+                <button onclick="switchLang('en')" class="lang-btn">English</button>
+                <button onclick="switchLang('ru')" class="lang-btn">Русский</button>
+            </div>
+            
+            <div class="text-sm font-medium tracking-wide text-gray-500">v1.1</div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 id="hero-title" class="text-7xl md:text-[5.5rem] font-bold tracking-tighter leading-none mb-10">
+                VZP v1.1
+            </h1>
+            <p id="hero-desc" class="text-2xl md:text-3xl text-gray-700 max-w-2xl mx-auto leading-tight">
+                Utilitar de compresie<br>și ecosistem al fișierelor .vzp
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-32 section bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 id="about-title" class="text-5xl font-semibold tracking-tight mb-16">Despre VZP</h2>
+            <div id="about-text" class="prose prose-neutral text-lg max-w-none space-y-8 text-gray-700"></div>
+        </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="downloads" class="py-32 section bg-white">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 id="download-title" class="text-5xl font-semibold tracking-tight mb-6">Descarcă VZP</h2>
+            <p id="download-subtitle" class="text-xl text-gray-600 mb-12">
+                Instalator oficial pentru Windows
+            </p>
+            
+            <div class="glass rounded-3xl p-14 max-w-lg mx-auto">
+                <div class="mb-12">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-black text-white rounded-2xl mb-6 text-4xl">↓</div>
+                    <h3 id="setup-title" class="text-3xl font-medium">VZP Setup v1.1</h3>
+                    <p id="setup-subtitle" class="text-gray-500 mt-1">Pentru Windows 10 &amp; 11</p>
+                </div>
+                
+                <!-- Butonul de descărcare direct către fișierul de pe Netlify -->
+                <a href="https://vzp.netlify.app/vzp-setup.exe" 
+                   class="liquid-btn block w-full py-8 text-center bg-black hover:bg-zinc-800 text-white font-semibold text-2xl rounded-3xl">
+                    Descarcă
+                </a>
+                
+                <div class="mt-10 text-sm text-gray-500">
+                    Versiunea 1.1
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <div class="inline-block bg-gray-100 rounded-2xl px-8 py-6 text-gray-600">
+                    <p id="android-title" class="font-medium">Pentru telefoanele Android</p>
+                    <p id="android-subtitle" class="text-sm mt-1">În curând</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-24">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <div class="text-3xl font-bold tracking-tighter mb-6">VZP</div>
+                    <p id="footer-desc" class="opacity-75 leading-relaxed"></p>
+                </div>
+                <div>
+                    <div id="contact-title" class="font-medium mb-6 opacity-90"></div>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="mailto:victorrosca89@gmail.com" class="hover:text-white">victorrosca89@gmail.com</a></li>
+                        <li><a href="tel:+37369048176" class="hover:text-white">+373 69 048 176</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div id="bugs-title" class="font-medium mb-6 opacity-90"></div>
+                    <a href="mailto:vicros89@outlook.com" class="hover:text-white">vicros89@outlook.com</a>
+                </div>
+            </div>
+            
+            <div id="copyright" class="mt-24 pt-10 border-t border-white/10 text-xs opacity-60"></div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            ro: {
+                heroTitle: "VZP v1.1",
+                heroDesc: "Utilitar de compresie<br>și ecosistem al fișierelor .vzp",
+                aboutTitle: "Despre VZP",
+                aboutText: `<p>VZP v1.1 este un utilitar de compresie și un ecosistem complet pentru fișierele de tip <strong>.vzp</strong>. 
+                            Este conceput cu accent pe simplitate, viteză reală, transparență totală și integritatea datelor, fără funcționalități inutile sau bloat.</p>
+                            <p>„The Sincere File Ecosystem” – un ecosistem de fișiere care face exact ce promite, nimic mai mult, nimic mai puțin.</p>
+                            <p>Sunt un elev în clasa a VII-a din Republica Moldova. Mă numesc Victor Rosca și am creat VZP cu dorința de a face un instrument onest, eficient și ușor de folosit.</p>`,
+                downloadTitle: "Descarcă VZP",
+                downloadSubtitle: "Instalator oficial pentru Windows",
+                setupTitle: "VZP Setup v1.1",
+                setupSubtitle: "Pentru Windows 10 &amp; 11",
+                androidTitle: "Pentru telefoanele Android",
+                androidSubtitle: "În curând",
+                footerDesc: "The Sincere File Ecosystem<br>Victor's Zip Project",
+                contactTitle: "Contact",
+                bugsTitle: "Raportare bug-uri",
+                copyright: "© 2026 Victor Rosca – VZP v1.1"
+            },
+            en: {
+                heroTitle: "VZP v1.1",
+                heroDesc: "Compression utility<br>and .vzp file ecosystem",
+                aboutTitle: "About VZP",
+                aboutText: `<p>VZP v1.1 is a sincere compression utility and a complete ecosystem for <strong>.vzp</strong> files. 
+                            It is designed with a focus on simplicity, real speed, full transparency and data integrity, without unnecessary features or bloat.</p>
+                            <p>“The Sincere File Ecosystem” – a file ecosystem that does exactly what it promises, nothing more, nothing less.</p>
+                            <p>I am a 7th grade student from the Republic of Moldova. My name is Victor Rosca and I created VZP with the desire to make an honest, efficient and easy-to-use tool.</p>`,
+                downloadTitle: "Download VZP",
+                downloadSubtitle: "Official installer for Windows",
+                setupTitle: "VZP Setup v1.1",
+                setupSubtitle: "For Windows 10 &amp; 11",
+                androidTitle: "For Android phones",
+                androidSubtitle: "Coming soon",
+                footerDesc: "The Sincere File Ecosystem<br>Victor's Zip Project",
+                contactTitle: "Contact",
+                bugsTitle: "Report bugs",
+                copyright: "© 2026 Victor Rosca – VZP v1.1"
+            },
+            ru: {
+                heroTitle: "VZP v1.1",
+                heroDesc: "Утилита сжатия<br>и экосистема файлов .vzp",
+                aboutTitle: "О VZP",
+                aboutText: `<p>VZP v1.1 — это честная утилита сжатия и полноценная экосистема для файлов <strong>.vzp</strong>. 
+                            Она создана с акцентом на простоту, реальную скорость, полную прозрачность и целостность данных, без ненужных функций и излишеств.</p>
+                            <p>«The Sincere File Ecosystem» — экосистема файлов, которая делает ровно то, что обещает, не больше и не меньше.</p>
+                            <p>Я ученик 7 класса из Республики Молдова. Меня зовут Виктор Роска, и я создал VZP с желанием сделать честный, эффективный и удобный инструмент.</p>`,
+                downloadTitle: "Скачать VZP",
+                downloadSubtitle: "Официальный установщик для Windows",
+                setupTitle: "VZP Setup v1.1",
+                setupSubtitle: "Для Windows 10 &amp; 11",
+                androidTitle: "Для телефонов Android",
+                androidSubtitle: "Скоро",
+                footerDesc: "The Sincere File Ecosystem<br>Victor's Zip Project",
+                contactTitle: "Контакты",
+                bugsTitle: "Сообщить об ошибке",
+                copyright: "© 2026 Виктор Роска – VZP v1.1"
+            }
+        };
+
+        function switchLang(lang) {
+            document.documentElement.lang = lang;
+            document.body.setAttribute('data-lang', lang);
+
+            const t = translations[lang];
+
+            document.getElementById('hero-title').textContent = t.heroTitle;
+            document.getElementById('hero-desc').innerHTML = t.heroDesc;
+            document.getElementById('about-title').textContent = t.aboutTitle;
+            document.getElementById('about-text').innerHTML = t.aboutText;
+            document.getElementById('download-title').textContent = t.downloadTitle;
+            document.getElementById('download-subtitle').textContent = t.downloadSubtitle;
+            document.getElementById('setup-title').textContent = t.setupTitle;
+            document.getElementById('setup-subtitle').innerHTML = t.setupSubtitle;
+            document.getElementById('android-title').textContent = t.androidTitle;
+            document.getElementById('android-subtitle').textContent = t.androidSubtitle;
+
+            // Footer
+            document.getElementById('footer-desc').innerHTML = t.footerDesc;
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('bugs-title').textContent = t.bugsTitle;
+            document.getElementById('copyright').textContent = t.copyright;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = 
+                    (lang === 'ro' && btn.textContent === 'Română') ||
+                    (lang === 'en' && btn.textContent === 'English') ||
+                    (lang === 'ru' && btn.textContent === 'Русский');
+                btn.classList.toggle('active', isActive);
+            });
+        }
+
+        // Animație Fade-in la scroll
+        function handleScroll() {
+            document.querySelectorAll('.section').forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.82) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', () => setTimeout(handleScroll, 300));
+
+        // Start with Romanian
+        switchLang('ro');
+    </script>
+</body>
+</html>

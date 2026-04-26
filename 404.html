@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <link rel="icon" href="vzplogo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VZP v1.1 - 404</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui;
+            background: #ffffff;
+            color: #111;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .lang-btn {
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background:#111;
+            color:#fff;
+        }
+
+        .section {
+            opacity:0;
+            transform:translateY(60px);
+            transition: all 1s cubic-bezier(0.23,1,0.32,1);
+        }
+
+        .section.visible {
+            opacity:1;
+            transform:translateY(0);
+        }
+    </style>
+</head>
+
+<body data-lang="ro">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 glass py-6 border-b border-black/10">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+        <div class="text-4xl font-bold tracking-[-2px]">VZP</div>
+
+        <div class="flex items-center gap-1 bg-white border border-black/10 rounded-full p-1">
+            <button onclick="switchLang('ro')" class="lang-btn active">Română</button>
+            <button onclick="switchLang('en')" class="lang-btn">English</button>
+            <button onclick="switchLang('ru')" class="lang-btn">Русский</button>
+        </div>
+
+        <div class="text-sm text-gray-500">v1.1</div>
+    </div>
+</header>
+
+<!-- CONTENT -->
+<div class="max-w-5xl mx-auto px-6 py-24 text-center">
+
+    <div class="section">
+        <!-- ICON -->
+        <div class="inline-flex items-center justify-center w-24 h-24 bg-black text-white rounded-full mb-6 text-5xl">
+            !
+        </div>
+
+        <!-- SHRUG -->
+        <div class="text-xl text-gray-500 mb-8 select-none">
+            ¯\_(ツ)_/¯
+        </div>
+
+        <h1 class="text-5xl font-semibold mb-6">404</h1>
+
+        <p id="desc" class="text-xl text-gray-600 max-w-md mx-auto mb-12">
+            Pagina nu a fost găsită.
+        </p>
+    </div>
+
+    <div class="section">
+        <a href="#" onclick="goHome()" id="back-btn"
+           class="inline-block px-10 py-6 border-2 border-black hover:bg-black hover:text-white font-medium rounded-2xl text-lg transition-all">
+            ← Înapoi
+        </a>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white py-24">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-12">
+
+            <div>
+                <div class="text-3xl font-bold mb-6">VZP</div>
+                <p id="footer-desc" class="opacity-75"></p>
+            </div>
+
+            <div>
+                <div id="contact-title" class="mb-6"></div>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="mailto:victorrosca89@gmail.com">victorrosca89@gmail.com</a></li>
+                    <li><a href="tel:+37369048176">+373 69 048 176</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div id="bugs-title" class="mb-6"></div>
+                <a href="mailto:vicros89@outlook.com">vicros89@outlook.com</a>
+            </div>
+
+        </div>
+
+        <div id="copyright" class="mt-20 text-xs opacity-60"></div>
+    </div>
+</footer>
+
+<script>
+const translations = {
+    ro: {
+        desc: "Pagina nu a fost găsită. Probabil ai greșit adresa.",
+        back: "← Înapoi la pagina principală",
+        footer: "The Sincere File Ecosystem<br>Victor's Zip Project",
+        contact: "Contact",
+        bugs: "Raportare bug-uri",
+        copy: "© 2026 Victor Rosca – VZP v1.1"
+    },
+    en: {
+        desc: "Page not found. You probably entered the wrong address.",
+        back: "← Back to Home",
+        footer: "The Sincere File Ecosystem<br>Victor's Zip Project",
+        contact: "Contact",
+        bugs: "Report bugs",
+        copy: "© 2026 Victor Rosca – VZP v1.1"
+    },
+    ru: {
+        desc: "Страница не найдена. Возможно, адрес введён неправильно.",
+        back: "← На главную",
+        footer: "The Sincere File Ecosystem<br>Victor's Zip Project",
+        contact: "Контакты",
+        bugs: "Сообщить об ошибке",
+        copy: "© 2026 Виктор Роска – VZP v1.1"
+    }
+};
+
+function switchLang(lang){
+    document.body.setAttribute("data-lang", lang);
+    const t = translations[lang];
+
+    document.getElementById("desc").textContent = t.desc;
+    document.getElementById("back-btn").textContent = t.back;
+    document.getElementById("footer-desc").innerHTML = t.footer;
+    document.getElementById("contact-title").textContent = t.contact;
+    document.getElementById("bugs-title").textContent = t.bugs;
+    document.getElementById("copyright").textContent = t.copy;
+
+    document.querySelectorAll(".lang-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    if(lang==="ro") document.querySelectorAll(".lang-btn")[0].classList.add("active");
+    if(lang==="en") document.querySelectorAll(".lang-btn")[1].classList.add("active");
+    if(lang==="ru") document.querySelectorAll(".lang-btn")[2].classList.add("active");
+}
+
+function goHome(){
+    const lang = document.body.getAttribute("data-lang") || "ro";
+    window.location.href = "https://vzp.netlify.app?lang=" + lang;
+}
+
+function handleScroll(){
+    document.querySelectorAll('.section').forEach(el=>{
+        if(el.getBoundingClientRect().top < window.innerHeight*0.82){
+            el.classList.add('visible');
+        }
+    });
+}
+
+window.addEventListener('scroll', handleScroll);
+window.addEventListener('load', ()=>setTimeout(handleScroll,300));
+
+// INIT
+switchLang("ro");
+</script>
+
+</body>
+</html>

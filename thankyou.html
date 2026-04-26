@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<link rel="icon" href="vzplogo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VZP v1.1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #111111;
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .lang-btn {
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background-color: #111111;
+            color: #ffffff;
+        }
+        table {
+            border-collapse: separate;
+            border-spacing: 0 14px;
+        }
+        th, td {
+            padding: 20px 28px;
+        }
+
+        /* Animație Fade-in la scroll - la fel ca pe index */
+        .section {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen" data-lang="ro">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 glass py-6 border-b border-black/10">
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+            <div class="text-4xl font-bold tracking-[-2px]">VZP</div>
+            
+            <div class="flex items-center gap-1 bg-white border border-black/10 rounded-full p-1">
+                <button onclick="switchLang('ro')" class="lang-btn active">Română</button>
+                <button onclick="switchLang('en')" class="lang-btn">English</button>
+                <button onclick="switchLang('ru')" class="lang-btn">Русский</button>
+            </div>
+            
+            <div class="text-sm font-medium tracking-wide text-gray-500">v1.1</div>
+        </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-6 py-20">
+        <!-- Mulțumire -->
+        <div class="text-center mb-16 section">
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-black text-white rounded-full mb-8 text-5xl">✓</div>
+            <h1 id="thank-title" class="text-5xl font-semibold tracking-tight mb-4">Mulțumim!</h1>
+            <p id="thank-subtitle" class="text-xl text-gray-600 max-w-md mx-auto">
+                Îți mulțumim că ai descărcat VZP.
+            </p>
+        </div>
+
+        <!-- Tabel Comparativ -->
+        <div class="section">
+            <h2 id="compare-title" class="text-4xl font-semibold tracking-tight mb-12 text-center">VZP vs ZIP</h2>
+            
+            <div class="glass rounded-3xl overflow-hidden">
+                <table class="w-full text-left" id="comparison-table">
+                    <thead>
+                        <tr class="border-b border-black/10">
+                            <th class="bg-white/80 font-medium w-1/3" id="feature-header"></th>
+                            <th id="vzp-col" class="bg-black text-white text-center font-medium">VZP</th>
+                            <th id="zip-col" class="text-center font-medium text-gray-500">ZIP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="text-gray-700"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- De ce VZP + Explicație XOR -->
+        <div class="mt-20 section max-w-3xl mx-auto">
+            <h2 id="why-title" class="text-4xl font-semibold tracking-tight mb-8 text-center">De ce VZP și nu altceva?</h2>
+            <div id="why-text" class="prose prose-neutral text-lg text-gray-700 leading-relaxed space-y-6"></div>
+        </div>
+
+        <!-- Buton Înapoi -->
+        <div class="text-center mt-20 section">
+            <a href="index.html" 
+               id="back-btn"
+               class="inline-block px-10 py-6 border-2 border-black hover:bg-black hover:text-white font-medium rounded-2xl text-lg transition-all">
+                ← Înapoi la pagina principală
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER (tradus) -->
+    <footer class="bg-black text-white py-24">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <div class="text-3xl font-bold tracking-tighter mb-6">VZP</div>
+                    <p id="footer-desc" class="opacity-75 leading-relaxed"></p>
+                </div>
+                <div>
+                    <div id="contact-title" class="font-medium mb-6 opacity-90"></div>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="mailto:victorrosca89@gmail.com" class="hover:text-white">victorrosca89@gmail.com</a></li>
+                        <li><a href="tel:+37369048176" class="hover:text-white">+373 69 048 176</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div id="bugs-title" class="font-medium mb-6 opacity-90"></div>
+                    <a href="mailto:vicros89@outlook.com" class="hover:text-white">vicros89@outlook.com</a>
+                </div>
+            </div>
+            
+            <div id="copyright" class="mt-24 pt-10 border-t border-white/10 text-xs opacity-60"></div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            ro: {
+                thankTitle: "Mulțumim!",
+                thankSubtitle: "Îți mulțumim că ai descărcat VZP.",
+                compareTitle: "VZP vs ZIP",
+                featureHeader: "Specificație",
+                vzpCol: "VZP",
+                zipCol: "ZIP",
+                whyTitle: "De ce VZP și nu altceva?",
+                whyText: `<p>VZP v1.1 este un utilitar de compresie sincer și un ecosistem complet pentru fișierele de tip <strong>.vzp</strong>, conceput cu accent pe simplitate, viteză reală, transparență totală și integritatea datelor.</p>
+                
+                <div class="bg-gray-50 border-l-4 border-black pl-6 py-2">
+                    <strong>XOR Cipher (Algoritmul Sincer)</strong><br>
+                    <span class="text-sm text-gray-600">XOR este o operație matematică extrem de simplă și rapidă: compară bit cu bit fișierul cu o cheie și inversează biții unde diferă. Aplicată din nou cu aceeași cheie, readuce exact datele originale.</span>
+                </div>
+                
+                <p>De ce îl folosim? Pentru că este transparent, extrem de rapid și nu adaugă complexitate inutilă. Promitem o protecție sinceră, ușoară și perfect reversibilă.</p>`,
+                backBtn: "← Înapoi la pagina principală",
+                footerDesc: "The Sincere File Ecosystem<br>Victor's Zip Project",
+                contactTitle: "Contact",
+                bugsTitle: "Raportare bug-uri",
+                copyright: "© 2026 Victor Rosca – VZP v1.1",
+                rows: [
+                    { feature: "Logica de Stocare", vzp: "Sistem de Fragmentare Nativ (Split-ready)", zip: "Arhivă monolitică (un singur fișier)" },
+                    { feature: "Algoritm de Securitate", vzp: "XOR Cipher (Algoritm Sincer)", zip: "AES-256 / ZipCrypto" },
+                    { feature: "Gestiune I/O", vzp: "Procesare pe fragmente independente", zip: "Procesare liniară a întregii arhive" },
+                    { feature: "Verificare Integritate", vzp: "Verificare binară a fragmentelor la Join", zip: "Hash-uri CRC32 sau SHA-256" },
+                    { feature: "Ecosistem Execuție", vzp: "Ecosistem Self-Contained (Autonom)", zip: "Necesită software extern de dezarhivare" },
+                    { feature: "Optimizare", vzp: "Focus pe transportabilitate și integritate", zip: "Focus pe rată de compresie maximă" }
+                ]
+            },
+            en: {
+                thankTitle: "Thank You!",
+                thankSubtitle: "Thank you for downloading VZP.",
+                compareTitle: "VZP vs ZIP",
+                featureHeader: "Specification",
+                vzpCol: "VZP",
+                zipCol: "ZIP",
+                whyTitle: "Why VZP and not something else?",
+                whyText: `<p>VZP v1.1 is a sincere compression utility and a complete ecosystem for <strong>.vzp</strong> files, designed with a focus on simplicity, real speed, full transparency and data integrity.</p>
+                
+                <div class="bg-gray-50 border-l-4 border-black pl-6 py-2">
+                    <strong>XOR Cipher (The Sincere Algorithm)</strong><br>
+                    <span class="text-sm text-gray-600">XOR is an extremely simple and fast mathematical operation: it compares the file bit by bit with a key and flips the bits where they differ. Applying it again with the same key returns the exact original data.</span>
+                </div>
+                
+                <p>Why do we use it? Because it is transparent, extremely fast and adds no unnecessary complexity. We promise honest, lightweight and perfectly reversible protection.</p>`,
+                backBtn: "← Back to Home",
+                footerDesc: "The Sincere File Ecosystem<br>Victor's Zip Project",
+                contactTitle: "Contact",
+                bugsTitle: "Report bugs",
+                copyright: "© 2026 Victor Rosca – VZP v1.1",
+                rows: [
+                    { feature: "Storage Logic", vzp: "Native Fragmentation System (Split-ready)", zip: "Monolithic archive (single file)" },
+                    { feature: "Security Algorithm", vzp: "XOR Cipher (Sincere Algorithm)", zip: "AES-256 / ZipCrypto" },
+                    { feature: "I/O Management", vzp: "Processing on independent fragments", zip: "Linear processing of the entire archive" },
+                    { feature: "Integrity Verification", vzp: "Binary verification of fragments on Join", zip: "CRC32 or SHA-256 hashes" },
+                    { feature: "Execution Ecosystem", vzp: "Self-Contained Ecosystem (Autonomous)", zip: "Requires external decompression software" },
+                    { feature: "Optimization", vzp: "Focus on portability and integrity", zip: "Focus on maximum compression ratio" }
+                ]
+            },
+            ru: {
+                thankTitle: "Спасибо!",
+                thankSubtitle: "Спасибо, что скачали VZP.",
+                compareTitle: "VZP против ZIP",
+                featureHeader: "Спецификация",
+                vzpCol: "VZP",
+                zipCol: "ZIP",
+                whyTitle: "Почему VZP, а не что-то другое?",
+                whyText: `<p>VZP v1.1 — это честная утилита сжатия и полноценная экосистема для файлов <strong>.vzp</strong>, созданная с акцентом на простоту, реальную скорость, полную прозрачность и целостность данных.</p>
+                
+                <div class="bg-gray-50 border-l-4 border-black pl-6 py-2">
+                    <strong>XOR Cipher (Честный алгоритм)</strong><br>
+                    <span class="text-sm text-gray-600">XOR — это крайне простая и быстрая математическая операция: она сравнивает файл побитно с ключом и инвертирует биты там, где они отличаются. При повторном применении с тем же ключом возвращает данные в исходном виде.</span>
+                </div>
+                
+                <p>Почему мы его используем? Потому что он прозрачный, очень быстрый и не добавляет лишней сложности. Мы обещаем честную, лёгкую и полностью обратимую защиту.</p>`,
+                backBtn: "← На главную",
+                footerDesc: "The Sincere File Ecosystem<br>Victor's Zip Project",
+                contactTitle: "Контакты",
+                bugsTitle: "Сообщить об ошибке",
+                copyright: "© 2026 Виктор Роска – VZP v1.1",
+                rows: [
+                    { feature: "Логика хранения", vzp: "Система нативной фрагментации (Split-ready)", zip: "Монолитный архив (один файл)" },
+                    { feature: "Алгоритм безопасности", vzp: "XOR Cipher (Честный алгоритм)", zip: "AES-256 / ZipCrypto" },
+                    { feature: "Управление I/O", vzp: "Обработка независимых фрагментов", zip: "Линейная обработка всего архива" },
+                    { feature: "Проверка целостности", vzp: "Бинарная проверка фрагментов при объединении", zip: "Хэши CRC32 или SHA-256" },
+                    { feature: "Экосистема выполнения", vzp: "Самодостаточная экосистема (Автономная)", zip: "Требует внешнего ПО для распаковки" },
+                    { feature: "Оптимизация", vzp: "Фокус на переносимости и целостности", zip: "Фокус на максимальном коэффициенте сжатия" }
+                ]
+            }
+        };
+
+        function getLangFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('lang') || 'ro';
+        }
+
+        function renderTable(lang) {
+            const t = translations[lang];
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+
+            t.rows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = 'bg-white';
+                tr.innerHTML = `
+                    <td class="font-medium">${row.feature}</td>
+                    <td class="text-center font-medium">${row.vzp}</td>
+                    <td class="text-center">${row.zip}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function switchLang(lang) {
+            document.documentElement.lang = lang;
+            document.body.setAttribute('data-lang', lang);
+
+            const t = translations[lang];
+
+            document.getElementById('thank-title').textContent = t.thankTitle;
+            document.getElementById('thank-subtitle').textContent = t.thankSubtitle;
+            document.getElementById('compare-title').textContent = t.compareTitle;
+            document.getElementById('feature-header').textContent = t.featureHeader;
+            document.getElementById('vzp-col').textContent = t.vzpCol;
+            document.getElementById('zip-col').textContent = t.zipCol;
+            document.getElementById('why-title').textContent = t.whyTitle;
+            document.getElementById('why-text').innerHTML = t.whyText;
+            document.getElementById('back-btn').textContent = t.backBtn;
+
+            // Footer
+            document.getElementById('footer-desc').innerHTML = t.footerDesc;
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('bugs-title').textContent = t.bugsTitle;
+            document.getElementById('copyright').textContent = t.copyright;
+
+            renderTable(lang);
+
+            // Active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = 
+                    (lang === 'ro' && btn.textContent === 'Română') ||
+                    (lang === 'en' && btn.textContent === 'English') ||
+                    (lang === 'ru' && btn.textContent === 'Русский');
+                btn.classList.toggle('active', isActive);
+            });
+        }
+
+        // Animație Fade-in la scroll
+        function handleScroll() {
+            document.querySelectorAll('.section').forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.82) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', () => setTimeout(handleScroll, 300));
+
+        // Inițializare
+        const currentLang = getLangFromUrl();
+        switchLang(currentLang);
+    </script>
+</body>
+</html>
